@@ -965,6 +965,11 @@ class CiWorkflow(unittest.TestCase):
     def test_node_22(self):
         self.assertRegex(self.text, r'node-version: "22"')
 
+    def test_python_floor_runs_on_an_ubuntu_that_has_it(self):
+        # ubuntu-latest (26.04) has no Python 3.9 for setup-python; 24.04 does.
+        self.assertRegex(self.text, r'python: \["3\.9"')
+        self.assertIn("os: [ubuntu-24.04, macos-latest]", self.text)
+
     def test_action_majors_pinned(self):
         for pin in ("actions/checkout@v4", "actions/setup-python@v5", "actions/setup-node@v4"):
             self.assertIn(pin, self.text)

@@ -1595,6 +1595,13 @@ class MarkedElementParser(HTMLParser):
                     "the text of a <script> element mentions data-tour-ref, so a marked snippet "
                     "is probably built by script", SCRIPT_FIX)))
 
+    def parse_html_declaration(self, i: int) -> int:
+        # Older Pythons raise on a '<![foo]>' section and newer ones accept it (as a declaration or a
+        # comment); refuse it on every version. CDATA sections are left to the parser.
+        if self.rawdata.startswith("<![", i) and self.rawdata[i:i + 9].upper() != "<![CDATA[":
+            raise ValueError("unsupported marked section")
+        return super().parse_html_declaration(i)
+
     def finish(self) -> List[Found]:
         """Close the parse; elements never closed keep the text seen so far."""
         self.close()
@@ -1707,7 +1714,7 @@ def run_composition(path: str, repo: str) -> Report:
         try:
             parser.feed(source)
             found = parser.finish()
-        except Exception:  # the standard parser raises on some markup (for example '<![foo]>')
+        except Exception:  # the parser raises on some markup (for example '<![foo]>', see parse_html_declaration)
             report.add("%s:%d" % (rel_html, parser.getpos()[0]),
                        "cannot parse the HTML near line %d (unsupported markup, for example a '<![...]>' section)"
                        % parser.getpos()[0],

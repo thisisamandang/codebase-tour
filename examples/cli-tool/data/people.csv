@@ -1,0 +1,16 @@
+name,age,city,department,salary,rating
+Ana Sample,34,Springfield,Engineering,98000,4.5
+Ben Example,28,Rivertown,Design,72000,4.1
+Cleo Placeholder,45,Lakeside,Engineering,125000,4.8
+Dev Testperson,39,Springfield,Sales,81000,3.9
+Eli Demo,52,Hilltop,Finance,110000,4.2
+Fay Sample,31,Rivertown,Engineering,91000,4.6
+Gus Example,23,Lakeside,Support,48000,3.7
+Hana Placeholder,41,Hilltop,Design,86000,4.4
+Ivo Testperson,36,Springfield,Finance,95000,4.0
+Jun Demo,29,Rivertown,Support,52000,3.8
+Kit Sample,47,Lakeside,Sales,89000,4.3
+Lia Example,33,Hilltop,Engineering,102000,4.7
+Max Placeholder,58,Springfield,Finance,,4.1
+Nia Testperson,26,Rivertown,Design,67000,
+Oz Demo,44,Lakeside,Sales,93000,3.6

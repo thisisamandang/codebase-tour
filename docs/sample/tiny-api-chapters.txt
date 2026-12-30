@@ -1,0 +1,3 @@
+0:00 The shop API and its parts
+0:15 Placing an order: POST /orders
+0:39 Stock, reply and first files

@@ -1,0 +1,14 @@
+{
+  "name": "tiny-api",
+  "version": "0.1.0",
+  "description": "A small order-taking REST API: products with stock, orders that reserve stock.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}

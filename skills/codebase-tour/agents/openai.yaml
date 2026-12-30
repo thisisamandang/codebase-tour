@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Codebase Tour'
+  short_description: 'A narrated video tour of any codebase'
+  default_prompt: '$codebase-tour: give me a tour of this repo'

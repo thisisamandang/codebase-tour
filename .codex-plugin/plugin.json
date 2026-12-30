@@ -1,0 +1,22 @@
+{
+  "name": "codebase-tour",
+  "version": "0.2.0",
+  "description": "Turn the current codebase into a short narrated video tour that explains how it works.",
+  "author": { "name": "Aman" },
+  "repository": "https://github.com/thisisamandang/codebase-tour",
+  "license": "MIT",
+  "keywords": ["video", "onboarding", "codebase", "hyperframes", "skill"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codebase Tour",
+    "shortDescription": "A narrated video tour of any codebase.",
+    "longDescription": "Reads the current repository, traces one real request through the code, and renders a short narrated video with captions, chapters and a text version.",
+    "developerName": "Aman",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write", "Execute"],
+    "defaultPrompt": [
+      "Give me a video tour of this codebase.",
+      "Explain how this repo works as a short video."
+    ]
+  }
+}

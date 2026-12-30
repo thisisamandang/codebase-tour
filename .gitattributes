@@ -1,0 +1,3 @@
+# Skill discovery symlinks. Keep Git from rewriting them as text.
+.claude/skills/codebase-tour -text
+.agents/skills/codebase-tour -text

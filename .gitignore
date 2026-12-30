@@ -1,0 +1,6 @@
+docs/BUILD.md
+tour-output*/
+node_modules/
+__pycache__/
+examples/web-app/server/pollbox.db
+.DS_Store

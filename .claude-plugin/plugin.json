@@ -1,0 +1,9 @@
+{
+  "name": "codebase-tour",
+  "description": "Turn the current codebase into a short narrated video tour that explains how it works.",
+  "version": "0.2.0",
+  "author": { "name": "Aman" },
+  "license": "MIT",
+  "repository": "https://github.com/thisisamandang/codebase-tour",
+  "keywords": ["video", "onboarding", "codebase", "hyperframes", "skill"]
+}

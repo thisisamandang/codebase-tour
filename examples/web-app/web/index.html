@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pollbox</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Pollbox</h1>
+    <p>Ask a question, collect votes, watch the bars move.</p>
+  </header>
+
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h2>Polls</h2>
+      <ul id="poll-list" class="poll-list"></ul>
+
+      <form id="create-form" class="create-form" autocomplete="off">
+        <h2>New poll</h2>
+        <label>Question
+          <input name="question" maxlength="200" required>
+        </label>
+        <label>Options, one per line (2 to 10)
+          <textarea name="options" rows="4" required></textarea>
+        </label>
+        <button type="submit">Create poll</button>
+      </form>
+    </aside>
+
+    <section id="poll-detail" class="detail" aria-live="polite"></section>
+  </main>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

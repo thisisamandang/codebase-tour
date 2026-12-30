@@ -1,0 +1,9 @@
+{
+  "name": "codebase-tour",
+  "description": "Narrated video tours of any codebase.",
+  "owner": { "name": "Aman" },
+  "plugins": [
+    { "name": "codebase-tour", "source": "./",
+      "description": "Turn the current codebase into a short narrated video tour." }
+  ]
+}

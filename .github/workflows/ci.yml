@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate the repo (manifests, symlinks, portability rules)
+        run: python3 scripts/validate.py
+
+      - name: Tests for validate.py
+        run: python -m unittest scripts/test_validate.py
+
+      - name: Tests for check_refs.py
+        run: python -m unittest skills/codebase-tour/scripts/test_check_refs.py
+
+      - name: Example tiny-api (node:test)
+        working-directory: examples/tiny-api
+        run: npm test
+
+      - name: Example cli-tool (unittest)
+        working-directory: examples/cli-tool
+        run: python -m unittest discover -s tests
+
+      - name: Example web-app, backend (unittest)
+        working-directory: examples/web-app
+        run: python -m unittest discover -s tests
+
+      - name: Example web-app, frontend (node:test)
+        working-directory: examples/web-app
+        run: npm test

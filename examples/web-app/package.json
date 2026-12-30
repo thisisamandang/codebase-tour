@@ -1,0 +1,11 @@
+{
+  "name": "pollbox-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Frontend tests for pollbox. The frontend itself has no build step and no dependencies.",
+  "scripts": {
+    "start": "python3 server/app.py",
+    "test": "node --test"
+  }
+}

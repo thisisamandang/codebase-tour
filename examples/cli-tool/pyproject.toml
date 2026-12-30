@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csvq"
+version = "0.1.0"
+description = "Query CSV files from the command line with a tiny SQL-like language."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+csvq = "csvq.cli:main"
+
+[tool.setuptools]
+packages = ["csvq"]
+
+# Run from this folder, no install needed:
+#   start: python3 -m csvq "select name, age where age > 30 order by age desc limit 5" data/people.csv
+#   test:  python3 -m unittest discover -s tests

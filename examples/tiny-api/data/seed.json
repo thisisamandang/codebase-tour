@@ -1,0 +1,10 @@
+{
+  "products": [
+    { "id": "enamel-mug", "name": "Enamel Mug", "priceCents": 1400, "stock": 25 },
+    { "id": "canvas-tote", "name": "Canvas Tote Bag", "priceCents": 2200, "stock": 12 },
+    { "id": "notebook-a5", "name": "A5 Dot-Grid Notebook", "priceCents": 900, "stock": 40 },
+    { "id": "pencil-set", "name": "Graphite Pencil Set", "priceCents": 650, "stock": 60 },
+    { "id": "desk-lamp", "name": "Brass Desk Lamp", "priceCents": 5800, "stock": 3 },
+    { "id": "sticker-pack", "name": "Sticker Pack", "priceCents": 400, "stock": 0 }
+  ]
+}

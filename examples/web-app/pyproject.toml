@@ -1,0 +1,17 @@
+[project]
+name = "pollbox"
+version = "0.1.0"
+description = "Create a poll, vote, and watch the results update. Python standard library backend, vanilla JS frontend."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+# Start the server: `pollbox` (after `pip install -e .`) or `python3 server/app.py`
+pollbox = "server.app:main"
+
+# Backend tests: `python3 -m unittest discover -s tests`
+# Frontend tests: `npm test` (see package.json; runs `node --test`)
+
+[tool.setuptools]
+packages = ["server"]

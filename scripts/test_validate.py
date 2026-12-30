@@ -970,6 +970,10 @@ class CiWorkflow(unittest.TestCase):
         self.assertRegex(self.text, r'python: \["3\.9"')
         self.assertIn("os: [ubuntu-24.04, macos-latest]", self.text)
 
+    def test_macos_runs_only_the_newest_python(self):
+        # macOS arm64 runners are scarce; one macOS job (3.14) keeps pushes from stalling in the queue.
+        self.assertRegex(self.text, r'(?m)^        exclude:\s*\n\s+- os: macos-latest\s*\n\s+python: "3\.9"\s*$')
+
     def test_action_majors_pinned(self):
         for pin in ("actions/checkout@v4", "actions/setup-python@v5", "actions/setup-node@v4"):
             self.assertIn(pin, self.text)
